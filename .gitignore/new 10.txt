@@ -1,0 +1,47 @@
+                  
+				  				  
+				                 Time Tracker
+						  
+-------------------------------|	  MME   |----------------------------------------------
+ 
+| Date       | Start Time | End Time | Total Hours | Generated Leads  | Sending Emails
+|------------|------------|----------|-------------|------------------|----------------|
+| May 23     | 06:08 AM   | 08:51 AM | 2:43        |371 transfer leads|		 ✅ 
+| May 23     | 07:00 PM   | 09:23 PM | 2:23        |
+| May 24     | 05:53 AM   | 08:51 AM | 2:58        |
+| May 26     | 05:27 AM   | 08:28 AM | 3:00        |
+| June 04    | 05:13 AM   | 08:15 AM | 3:00        |
+| June 05    | 05:32 AM   | 08:32 AM | 3:00        |
+| June 06    | 05:41 AM   | 07:45 AM | 2:00        |
+| June 07    | 07:06 AM   | 08:14 AM | 1:00        |       ✅         |
+| June 13    | 05:10 AM   | 09:11 AM | 4:00        |
+| June 26    | 05:42 AM   | 09:48 AM | 4:00        |
+| june 26    | 07:15 PM   | 08:16 AM | 1:00        |
+| june 27    | 05:14 AM   | 09:14 AM | 4:00        |       ✅         |         ✅
+| june 28    | 05:11 AM   | 07:21 PM | 2:0         |                  |
+| july 7     | 12:00 AM   | 06:10 AM | 6:10        |                  |
+| july 7     | 07:00 AM   | 11:00 AM | 4:00        |                  |
+
+def end_work(date, start_time, work_logs):
+    end_time = datetime.now().strftime("%I:%M %p")
+    start_dt = datetime.strptime(start_time, "%I:%M %p")
+    end_dt = datetime.strptime(end_time, "%I:%M %p")
+    
+    # Handle case where end time is technically on the next day
+    if end_dt < start_dt:
+        end_dt = end_dt.replace(day=start_dt.day + 1)
+    
+    total_minutes = int((end_dt - start_dt).total_seconds() // 60)
+    total_hours = f"{total_minutes // 60}:{total_minutes % 60:02d}"
+    
+    work_logs.append({"date": date, "start_time": start_time, "end_time": end_time, "total_hours": total_hours})
+    save_logs(work_logs)
+
+
+2100
+2250
+3000
+2400
+5550
+102 hours 
+13 day
